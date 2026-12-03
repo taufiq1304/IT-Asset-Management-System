@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=caching_sha2_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_local_change_me}
+      MYSQL_DATABASE: ${DB_NAME:-itam}
+      MYSQL_USER: ${DB_USER:-itam}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-itam_password}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - itam_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_PASSWORD:-itam_password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  itam_mysql:

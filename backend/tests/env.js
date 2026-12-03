@@ -1,0 +1,11 @@
+process.env.NODE_ENV = 'test';
+process.env.DB_DIALECT = 'sqlite';
+process.env.DB_STORAGE = ':memory:';
+process.env.JWT_ACCESS_SECRET = 'test-access-secret-value-at-least-32-chars';
+process.env.JWT_REFRESH_SECRET = 'test-refresh-secret-value-at-least-32-chars';
+process.env.COOKIE_SECRET = 'test-cookie-secret-value-at-least-32-chars';
+process.env.BCRYPT_ROUNDS = '4';
+process.env.LOCKOUT_MAX_ATTEMPTS = '3';
+process.env.LOCKOUT_MINUTES = '15';
+process.env.SEED_DEMO = 'true';
+process.env.UPLOAD_DIR = require('path').join(__dirname, '..', 'uploads-test');

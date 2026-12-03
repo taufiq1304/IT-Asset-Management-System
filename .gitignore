@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build & test outputs
+dist/
+frontend/dist/
+coverage/
+
+# Environment & secrets (keep *.env.example)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+
+# Generated credentials
+seed-credentials.txt
+backend/seed-credentials.txt
+
+# Local databases & runtime uploads
+backend/data/
+*.sqlite
+*.sqlite3
+*.db
+uploads/
+backend/uploads/
+backend/uploads-test/
+
+# Logs & OS/Editor metadata
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
